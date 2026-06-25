@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Handwriting-style "Super app" wordmark, matching the mockup logo */
+.logo-font {
+  font-family: "Caveat", cursive;
+}
