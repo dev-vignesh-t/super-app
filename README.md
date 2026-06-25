@@ -21,11 +21,19 @@ App runs at `http://localhost:5173`.
 
 ## Environment Variables
 
-| Variable | Get a free key from |
-|---|---|
-| `VITE_WEATHER_API_KEY` | https://openweathermap.org/api |
-| `VITE_NEWS_API_KEY` | https://newsapi.org |
-| `VITE_MOVIE_API_KEY` | https://www.omdbapi.com/apikey.aspx |
+| Variable | Used by | Get a free key from |
+|---|---|---|
+| `VITE_WEATHER_API_KEY` | client (browser) | https://openweathermap.org/api |
+| `VITE_MOVIE_API_KEY` | client (browser) | https://www.omdbapi.com/apikey.aspx |
+| `NEWS_API_KEY` | server (`/api/news` function — **no `VITE_` prefix**) | https://newsapi.org |
+
+> NewsAPI's free plan blocks requests made directly from a browser on any deployed domain (it only works on `localhost`). To work around that without upgrading plans, news requests go through `/api/news`, a Vercel serverless function that calls NewsAPI server-side. That's why this one key has a different name and isn't exposed to the client.
+
+On Vercel: add all three under **Project Settings → Environment Variables**, then redeploy (env var changes don't apply to an already-running deployment).
+
+## Deployment Notes
+- **404 on refresh**: fixed via `vercel.json` rewriting all non-`/api` routes to `index.html`, since this is a client-side-routed SPA (React Router) and Vercel doesn't know about `/categories`, `/dashboard`, etc. without it.
+- **News widget failing only in production**: see the `NEWS_API_KEY` note above — it's a NewsAPI plan restriction, not a bug in this app.
 
 ## Scripts
 - `npm run dev` — start dev server
