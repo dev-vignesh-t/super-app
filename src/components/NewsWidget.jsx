@@ -5,11 +5,13 @@ const NewsWidget = () => {
   const [articles, setArticles] = useState([]);
   const [index, setIndex] = useState(0);
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchTopHeadlines()
-      .then(setArticles)
-      .catch(() => setError("Couldn't load news right now."));
+      .then((data) => setArticles(data))
+      .catch(() => setError("Couldn't load news right now."))
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -24,8 +26,11 @@ const NewsWidget = () => {
 
   return (
     <div className="overflow-hidden rounded-xl bg-slate-900 text-white">
-      {error && <p className="p-4 text-sm text-red-400">{error}</p>}
-      {!error && !current && <p className="p-4 text-sm text-slate-400">Loading news…</p>}
+      {loading && <p className="p-4 text-sm text-slate-400">Loading news…</p>}
+      {!loading && error && <p className="p-4 text-sm text-red-400">{error}</p>}
+      {!loading && !error && articles.length === 0 && (
+        <p className="p-4 text-sm text-slate-400">No news articles available right now.</p>
+      )}
       {current && (
         <>
           {current.urlToImage && (
